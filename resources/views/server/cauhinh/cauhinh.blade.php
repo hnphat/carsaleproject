@@ -103,6 +103,10 @@
                             <label for="">Địa chỉ bản đồ</label>
                             <input name="srcMap" value="{{$data['srcMap']}}" class="form-control" required="required">
                         </div> <!-- form-group// -->  
+                        <div class="form-group">
+                            <label for="">Email nhận tin</label>
+                            <input name="emailNhanTin" value="{{$data['emailNhanTin']}}" class="form-control" required="required">
+                        </div> <!-- form-group// -->  
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">

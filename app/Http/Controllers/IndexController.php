@@ -11,6 +11,7 @@ use App\Models\Slider;
 use App\Models\TinTuc;
 use App\Models\TinXe;
 use App\Models\ThuThap;
+use App\Mail\GetInfoGuest;
 
 class IndexController extends Controller
 {
@@ -343,7 +344,7 @@ class IndexController extends Controller
 
     public function guiThongTin(Request $request) {
         $jsonString = file_get_contents('cauhinh/footer.json');
-        $data = json_decode($jsonString, true);   
+        $dataConfig = json_decode($jsonString, true);   
         $xe = ViTriXe::select("*")->orderBy('id', 'desc')->get();
         $menu = Menu::all();
         $data = new ThuThap();
@@ -355,13 +356,29 @@ class IndexController extends Controller
         $isMob = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "mobile")); 
         $data->yeuCauKhachHang = "[".($isMob ? "Điện thoại" : "Máy tính")."] Quan tâm xe";
         $data->save();
-        if ($data)
+        if ($data) {
+            // Xử lý gửi email
+            $details = [
+                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->chonXe,
+                'hoten' => $request->hoTen,
+                'dienthoai' => $request->soDienThoai,
+                'quantam' => $request->chonXe,
+                'nguon' => $request->nguon,
+                'yeucau' => "QUAN TÂM XE"
+            ];
+            
+            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoai);
+            if (strlen($phoneDigits) >= 10) {
+                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            }
+            // -----------------------------
             return view('client.phanhoi', [
                 'data' => $data,
                 'xe' => $xe, 
                 'menu' => $menu,
                 'phanHoi' => "Cảm ơn quý khách đã gửi thông tin, nhân viên Hyundai An Giang sẽ liên hệ quý khách!"
             ]);
+        }
         else
             return view('client.phanhoi', [
                 'data' => $data,
@@ -401,7 +418,7 @@ class IndexController extends Controller
 
     public function guiBaoGia(Request $request) {
         $jsonString = file_get_contents('cauhinh/footer.json');
-        $data = json_decode($jsonString, true);   
+        $dataConfig = json_decode($jsonString, true);     
         $xe = ViTriXe::select("*")->orderBy('id', 'desc')->get();
         $menu = Menu::all();
         $data = new ThuThap();
@@ -413,13 +430,30 @@ class IndexController extends Controller
         $isMob = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "mobile")); 
         $data->yeuCauKhachHang = "[".($isMob ? "Điện thoại" : "Máy tính")."] Báo giá xe";
         $data->save();
-        if ($data)
+        if ($data) {
+            // Xử lý gửi email
+            $details = [
+                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->xeQuanTam,
+                'hoten' => $request->hoTenBG,
+                'dienthoai' => $request->soDienThoaiBG,
+                'quantam' => $request->xeQuanTam,
+                'nguon' => $request->nguonXinBaoGia,
+                'yeucau' => "BÁO GIÁ XE"
+            ];
+            
+            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiBG);
+            // Nếu chưa có bản ghi cùng số trong ngày và đủ 10 chữ số -> gửi mail
+            if (strlen($phoneDigits) >= 10) {
+                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            }
+            // -----------------------------
             return view('client.phanhoi', [
                 'data' => $data,
                 'xe' => $xe, 
                 'menu' => $menu,
                 'phanHoi' => "Cảm ơn quý khách đã gửi thông tin, nhân viên Hyundai An Giang sẽ liên hệ quý khách!"
             ]);
+        }
         else
             return view('client.phanhoi', [
                 'data' => $data,
@@ -430,7 +464,7 @@ class IndexController extends Controller
 
     public function dangKyLaiThu(Request $request) {
         $jsonString = file_get_contents('cauhinh/footer.json');
-        $data = json_decode($jsonString, true);   
+        $dataConfig = json_decode($jsonString, true);     
         $xe = ViTriXe::select("*")->orderBy('id', 'desc')->get();
         $menu = Menu::all();
         $data = new ThuThap();
@@ -442,13 +476,30 @@ class IndexController extends Controller
         $isMob = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "mobile")); 
         $data->yeuCauKhachHang = "[".($isMob ? "Điện thoại" : "Máy tính")."] Đăng ký lái thử";
         $data->save();
-        if ($data)
+        if ($data) {
+            // Xử lý gửi email
+            $details = [
+                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng muốn lái thử xe ' . $request->xeLaiThu,
+                'hoten' => $request->hoTenLaiThu,
+                'dienthoai' => $request->soDienThoaiLaiThu,
+                'quantam' => $request->xeLaiThu,
+                'nguon' => $request->nguonDangKyLaiThu,
+                'yeucau' => "ĐĂNG KÝ LÁI THỬ"
+            ];
+            
+            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiLaiThu);
+            if (strlen($phoneDigits) >= 10) {
+                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            }
+            // -----------------------------
+
             return view('client.phanhoi', [
                 'data' => $data,
                 'xe' => $xe, 
                 'menu' => $menu,
                 'phanHoi' => "Cảm ơn quý khách đã gửi thông tin, nhân viên Hyundai An Giang sẽ liên hệ quý khách!"
             ]);
+        }
         else
             return view('client.phanhoi', [
                 'data' => $data,

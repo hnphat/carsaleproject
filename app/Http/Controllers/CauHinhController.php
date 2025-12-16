@@ -38,6 +38,7 @@ class CauHinhController extends Controller
         $data["facebook"] = $request->facebooklink; 
         $data["zalo"] = $request->zalolink;
         $data["youtube"] = $request->youtubelink;
+        $data["emailNhanTin"] = $request->emailNhanTin;
 
         $newJsonString = json_encode($data, JSON_PRETTY_PRINT);
         file_put_contents('cauhinh/footer.json', $newJsonString);
