@@ -358,19 +358,19 @@ class IndexController extends Controller
         $data->save();
         if ($data) {
             // Xử lý gửi email
-            $details = [
-                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->chonXe,
-                'hoten' => $request->hoTen,
-                'dienthoai' => $request->soDienThoai,
-                'quantam' => $request->chonXe,
-                'nguon' => $request->nguon,
-                'yeucau' => "QUAN TÂM XE"
-            ];
+            // $details = [
+            //     'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->chonXe,
+            //     'hoten' => $request->hoTen,
+            //     'dienthoai' => $request->soDienThoai,
+            //     'quantam' => $request->chonXe,
+            //     'nguon' => $request->nguon,
+            //     'yeucau' => "QUAN TÂM XE"
+            // ];
             
-            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoai);
-            if (strlen($phoneDigits) >= 10) {
-                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
-            }
+            // $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoai);
+            // if (strlen($phoneDigits) >= 10) {
+            //     \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            // }
             // -----------------------------
             return view('client.phanhoi', [
                 'data' => $data,
@@ -432,20 +432,20 @@ class IndexController extends Controller
         $data->save();
         if ($data) {
             // Xử lý gửi email
-            $details = [
-                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->xeQuanTam,
-                'hoten' => $request->hoTenBG,
-                'dienthoai' => $request->soDienThoaiBG,
-                'quantam' => $request->xeQuanTam,
-                'nguon' => $request->nguonXinBaoGia,
-                'yeucau' => "BÁO GIÁ XE"
-            ];
+            // $details = [
+            //     'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng quan tâm xe ' . $request->xeQuanTam,
+            //     'hoten' => $request->hoTenBG,
+            //     'dienthoai' => $request->soDienThoaiBG,
+            //     'quantam' => $request->xeQuanTam,
+            //     'nguon' => $request->nguonXinBaoGia,
+            //     'yeucau' => "BÁO GIÁ XE"
+            // ];
             
-            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiBG);
-            // Nếu chưa có bản ghi cùng số trong ngày và đủ 10 chữ số -> gửi mail
-            if (strlen($phoneDigits) >= 10) {
-                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
-            }
+            // $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiBG);
+            // // Nếu chưa có bản ghi cùng số trong ngày và đủ 10 chữ số -> gửi mail
+            // if (strlen($phoneDigits) >= 10) {
+            //     \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            // }
             // -----------------------------
             return view('client.phanhoi', [
                 'data' => $data,
@@ -478,19 +478,19 @@ class IndexController extends Controller
         $data->save();
         if ($data) {
             // Xử lý gửi email
-            $details = [
-                'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng muốn lái thử xe ' . $request->xeLaiThu,
-                'hoten' => $request->hoTenLaiThu,
-                'dienthoai' => $request->soDienThoaiLaiThu,
-                'quantam' => $request->xeLaiThu,
-                'nguon' => $request->nguonDangKyLaiThu,
-                'yeucau' => "ĐĂNG KÝ LÁI THỬ"
-            ];
+            // $details = [
+            //     'title' => '[THÔNG BÁO KHÁCH HÀNG MỚI] - Khách hàng muốn lái thử xe ' . $request->xeLaiThu,
+            //     'hoten' => $request->hoTenLaiThu,
+            //     'dienthoai' => $request->soDienThoaiLaiThu,
+            //     'quantam' => $request->xeLaiThu,
+            //     'nguon' => $request->nguonDangKyLaiThu,
+            //     'yeucau' => "ĐĂNG KÝ LÁI THỬ"
+            // ];
             
-            $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiLaiThu);
-            if (strlen($phoneDigits) >= 10) {
-                \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
-            }
+            // $phoneDigits = preg_replace('/\\D/', '', $request->soDienThoaiLaiThu);
+            // if (strlen($phoneDigits) >= 10) {
+            //     \Mail::to($dataConfig['emailNhanTin'])->send(new GetInfoGuest($details));
+            // }
             // -----------------------------
 
             return view('client.phanhoi', [
