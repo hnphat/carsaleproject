@@ -17,6 +17,75 @@
     <meta name="zalo:url" content="{{url()->current()}}">
 @endsection
 @section('local_css')
+<style>
+    .color-selector-wrap {
+        margin-bottom: 14px;
+    }
+    .color-list {
+        list-style-type: none;
+        margin: 8px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .color-item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px 6px 8px;
+        border: 1px solid #d9d9d9;
+        background-color: #ffffff;
+        cursor: pointer;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        user-select: none;
+    }
+    .color-item:hover {
+        border-color: #9ca3af;
+    }
+    .color-item.active {
+        border-color: #b91c1c;
+    }
+    .color-item.active::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 18px;
+        height: 18px;
+        background-color: #dc2626;
+        clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    }
+    .color-item .color-check {
+        display: none;
+        position: absolute;
+        right: 2px;
+        bottom: 1px;
+        z-index: 2;
+        color: #ffffff;
+        font-size: 9px;
+        line-height: 1;
+    }
+    .color-item.active .color-check {
+        display: block;
+    }
+    .color-item img.carcolor {
+        width: 58px;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+    .color-item .color-name {
+        font-size: 0.95rem;
+        color: #4b5563;
+        white-space: nowrap;
+    }
+    .color-item.active .color-name {
+        color: #b91c1c;
+        font-weight: 600;
+    }
+</style>
 @endsection
 @section('content')
 <div class="container">
@@ -36,15 +105,18 @@
             <div class="col-md-4">
                 <h3><strong>{{$tinXe->name}}</strong></h3>
                 <h4><strong>Giá xe: <span class="text-danger">{{number_format($tinXe->xe->giaBan)}}</span></strong></h4>
-                <h4><strong>Màu sắc: </strong>
-                    <ul class="navbarcolor">
+                <div class="color-selector-wrap">
+                    <h4><strong>Màu sắc:</strong></h4>
+                    <ul class="color-list">
                         @foreach($tinXe->xe->mau as $row)
-                            <li> 
-                                <img id="onclickcolor" data-anhmau="{{asset('upload/mauxe/' . $row->hinhAnh)}}" class="carcolor" src="{{asset('upload/mauxe/' . $row->hinhAnh)}}" alt="{{$row->tenMau}}">
+                            <li class="color-item {{ $loop->first ? 'active' : '' }}" data-anhmau="{{asset('upload/mauxe/' . $row->hinhAnh)}}">
+                                <img class="carcolor" src="{{asset('upload/mauxe/' . $row->hinhAnh)}}" alt="{{$row->tenMau}}">
+                                <span class="color-name">{{$row->tenMau}}</span>
+                                <span class="color-check"><i class="fas fa-check"></i></span>
                             </li>
                         @endforeach
-                    </ul>         
-                </h4>          
+                    </ul>
+                </div>
                 <h5><strong>Kiểu dáng: </strong>{{$tinXe->xe->loaiXe}}</h5>
                 <h5><strong>Hộp số: </strong>{{$tinXe->xe->hopSo}}</h5>
                 <h5><strong>Nhiên liệu: </strong>{{$tinXe->xe->nhienLieu}}</h5>
@@ -67,4 +139,16 @@
 </div>
 @endsection
 @section('local_script')
+<script>
+    $(document).ready(function () {
+        $(document).on('click', '.color-item', function () {
+            var srcImage = $(this).data('anhmau');
+            if (srcImage) {
+                $('#mauxeshow').attr('src', srcImage);
+            }
+            $('.color-item').removeClass('active');
+            $(this).addClass('active');
+        });
+    });
+</script>
 @endsection
