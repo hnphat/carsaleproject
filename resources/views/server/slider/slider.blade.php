@@ -129,8 +129,15 @@
                 <select name="lienQuan" id="lienQuan" class="form-control">
                     <option value="1" selected="selected">Tin xe</option>
                     <option value="0">Tin tức</option>
+                    <option value="2">Địa chỉ web</option>
                 </select>
               </div> <!-- form-group// -->     
+              <div class="form-group input-group" id="linkSlideBoxShow" style="display: none;">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"> <i class="fa fa-caret-right"></i> </span>
+                </div>
+                <input name="link" id="linkSlide" class="form-control" placeholder="Nhập địa chỉ web">
+              </div> <!-- form-group// -->
               <div class="form-group input-group" id="tinXeBoxShow">    
                 <div class="input-group-prepend">
                     <span class="input-group-text"> <i class="fa fa-caret-right"></i> </span>
@@ -220,8 +227,15 @@
                 <select name="elienQuan" id="elienQuan" class="form-control">
                     <option value="1" selected="selected">Tin xe</option>
                     <option value="0">Tin tức</option>
+                    <option value="2">Địa chỉ web</option>
                 </select>
               </div> <!-- form-group// -->     
+              <div class="form-group input-group" id="elinkSlideBoxShow" style="display: none;">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"> <i class="fa fa-caret-right"></i> </span>
+                </div>
+                <input name="elink" id="elinkSlide" class="form-control" placeholder="Nhập địa chỉ web">
+              </div> <!-- form-group// -->
               <div class="form-group input-group" id="etinXeBoxShow">    
                 <div class="input-group-prepend">
                     <span class="input-group-text"> <i class="fa fa-caret-right"></i> </span>

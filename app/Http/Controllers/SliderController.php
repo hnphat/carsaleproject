@@ -40,11 +40,25 @@ class SliderController extends Controller
         $data = new Slider();
         $data->name = $request->tenSlide;
         $data->slugName = \HelpFunction::changeTitle($request->tenSlide);
-        $data->isCar = $request->lienQuan;
-        if ($request->lienQuan) {
+        $lienQuan = (int) $request->lienQuan;
+        $data->isCar = $lienQuan;
+        if ($lienQuan === 1) {
             $data->baiViet = $request->tinXe;
+            $data->link = null;
+        } elseif ($lienQuan === 2) {
+            $link = trim((string) $request->link);
+            if ($link === '') {
+                return response()->json([
+                    'code' => 500,
+                    'type' => "error",
+                    'message' => 'Vui lòng nhập địa chỉ web!'
+                ]);
+            }
+            $data->baiViet = null;
+            $data->link = $link;
         } else {
             $data->baiViet = $request->tinTuc;
+            $data->link = null;
         }
         if ($request->hasFile('hinhAnh')){
             $file1 = $request->file('hinhAnh');
@@ -179,12 +193,26 @@ class SliderController extends Controller
         $data = Slider::find($request->idSlide);
         $data->name = $request->etenSlide;
         $data->slugName = \HelpFunction::changeTitle($request->etenSlide);
-        $data->isCar = $request->elienQuan;
+        $elienQuan = (int) $request->elienQuan;
+        $data->isCar = $elienQuan;
 
-        if ($request->elienQuan) {
+        if ($elienQuan === 1) {
             $data->baiViet = $request->etinXe;
+            $data->link = null;
+        } elseif ($elienQuan === 2) {
+            $elink = trim((string) $request->elink);
+            if ($elink === '') {
+                return response()->json([
+                    'code' => 500,
+                    'type' => "error",
+                    'message' => 'Vui lòng nhập địa chỉ web!'
+                ]);
+            }
+            $data->baiViet = null;
+            $data->link = $elink;
         } else {
             $data->baiViet = $request->etinTuc;
+            $data->link = null;
         }
 
         if ($request->hasFile('ehinhAnh')){

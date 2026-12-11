@@ -21,6 +21,9 @@ let sliderTable = $('#sliderTable').DataTable({
         {   
             "data": null,
             render: function(data, type, row) {                           
+                if (row.isCar == 2) {
+                    return `<a href="${row.link || '#'}" target="_blank" rel="noopener noreferrer">${row.name}</a>`;
+                }
                 return `<a id="openTin" href="#" data-idtin="${row.baiViet}" data-iscar="${row.isCar}" data-toggle="modal" data-target="#tinSlideShowModal">${row.name}</a>`;
             } 
         },
@@ -37,8 +40,10 @@ let sliderTable = $('#sliderTable').DataTable({
         {   
             "data": null,
             render: function(data, type, row) {                           
-                if (row.isCar) {
+                if (row.isCar == 1) {
                     return "<strong class='text-info'>Tin xe</strong>";
+                } else if (row.isCar == 2) {
+                    return "<strong class='text-success'>Địa chỉ web</strong>";
                 } else {
                     return "<strong class='text-primary'>Tin tức</strong>";
                 }
@@ -64,9 +69,15 @@ $("#lienQuan").change(function(){
     if ($("#lienQuan").val() == 1) {
         $("#tinXeBoxShow").show();
         $("#tinTucBoxShow").hide();
+        $("#linkSlideBoxShow").hide();
+    } else if ($("#lienQuan").val() == 2) {
+        $("#linkSlideBoxShow").show();
+        $("#tinXeBoxShow").hide();
+        $("#tinTucBoxShow").hide();
     } else {
         $("#tinTucBoxShow").show();
         $("#tinXeBoxShow").hide();
+        $("#linkSlideBoxShow").hide();
     } 
 
 });
@@ -75,9 +86,15 @@ $("#elienQuan").change(function(){
     if ($("#elienQuan").val() == 1) {
         $("#etinXeBoxShow").show();
         $("#etinTucBoxShow").hide();
+        $("#elinkSlideBoxShow").hide();
+    } else if ($("#elienQuan").val() == 2) {
+        $("#elinkSlideBoxShow").show();
+        $("#etinXeBoxShow").hide();
+        $("#etinTucBoxShow").hide();
     } else {
         $("#etinTucBoxShow").show();
         $("#etinXeBoxShow").hide();
+        $("#elinkSlideBoxShow").hide();
     } 
 
 });
@@ -165,16 +182,25 @@ $(document).on('click','#getEditSlide', function(){
                 $("input[name=etenSlide]").val(response.data.name);
                 $("select[name=elienQuan]").val(response.data.isCar);
                 $("input[name=idSlide]").val(response.data.id);
-                switch(response.data.isCar) {
+                switch(parseInt(response.data.isCar, 10)) {
                     case 1: {
                         $("#etinXeBoxShow").show();
                         $("#etinTucBoxShow").hide();
+                        $("#elinkSlideBoxShow").hide();
                         $("select[name=etinXe]").val(response.data.baiViet); 
+                    }
+                    break;
+                    case 2: {
+                        $("#etinXeBoxShow").hide();
+                        $("#etinTucBoxShow").hide();
+                        $("#elinkSlideBoxShow").show();
+                        $("input[name=elink]").val(response.data.link);
                     }
                     break;
                     case 0: {
                         $("#etinXeBoxShow").hide();
                         $("#etinTucBoxShow").show();
+                        $("#elinkSlideBoxShow").hide();
                         $("select[name=etinTuc]").val(response.data.baiViet);
                     }
                     break;

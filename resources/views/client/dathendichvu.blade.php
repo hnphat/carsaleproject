@@ -266,7 +266,7 @@
 
                 <div class="col-lg-6">
                     <div class="dh-hero-car-wrap">
-                        <img src="{{ asset('images/car/hyundai.png') }}"
+                        <img src="{{ asset('images/car/hyundais.png') }}"
                              alt="Đặt hẹn dịch vụ Hyundai An Giang"
                              class="dh-hero-car">
                     </div>

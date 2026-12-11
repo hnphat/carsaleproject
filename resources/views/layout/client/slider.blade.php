@@ -22,10 +22,12 @@
       @else
         class="carousel-item"
       @endif>
-      @if ($row->isCar == 0)
-        <a href="{{'./tin-tuc/'.$row->tinTuc->slugName}}"><img src="{{asset('upload/slider/' . $row->image)}}" alt="{{$row->name}}"></a>
+      @if ($row->isCar == 2)
+        <a href="{{ $row->link ?: '#' }}" @if(preg_match('/^https?:\/\//i', (string) $row->link)) target="_blank" rel="noopener noreferrer" @endif><img src="{{asset('upload/slider/' . $row->image)}}" alt="{{$row->name}}"></a>
+      @elseif ($row->isCar == 0)
+        <a href="{{'./tin-tuc/'.($row->tinTuc->slugName ?? '#')}}"><img src="{{asset('upload/slider/' . $row->image)}}" alt="{{$row->name}}"></a>
       @else
-        <a href="{{'./san-pham/'.$row->tinXe->slugName}}"><img src="{{asset('upload/slider/' . $row->image)}}" alt="{{$row->name}}"></a>
+        <a href="{{'./san-pham/'.($row->tinXe->slugName ?? '#')}}"><img src="{{asset('upload/slider/' . $row->image)}}" alt="{{$row->name}}"></a>
       @endif
       </div>
       <?php $j++; ?>
