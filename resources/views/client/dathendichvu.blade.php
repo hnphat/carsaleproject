@@ -266,8 +266,8 @@
 
                 <div class="col-lg-6">
                     <div class="dh-hero-car-wrap">
-                        <img src="{{ asset('upload/tinxe/hyundai-custin-png.png') }}"
-                             alt="Hyundai Custin - Đặt hẹn dịch vụ Hyundai An Giang"
+                        <img src="{{ asset('images/car/hyundai.png') }}"
+                             alt="Đặt hẹn dịch vụ Hyundai An Giang"
                              class="dh-hero-car">
                     </div>
                 </div>
