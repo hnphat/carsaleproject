@@ -227,11 +227,10 @@
                 <p class="hyundai-normalfont">Quý khách vui lòng để lại thông tin, để <strong>Hyundai An Giang</strong> sắp xếp xe lái thử cho quý khách</p>
                 <div class="form-group">
                     <select id="form_need" name="xeLaiThu" class="form-control" required="required" data-error="Vui lòng chọn">
-                        <option value="" selected disabled>Vui lòng chọn xe lái thử</option>
-                        <option value="Hyundai Custin">Hyundai Custin</option>
-                        <option value="Hyundai Elantra">Hyundai Elantra</option>
-                        <option value="Hyundai Creta">Hyundai Creta</option>
-                        <option value="Hyundai Stargazer">Hyundai Stargazer</option>
+                         <option value="" selected disabled>Vui lòng chọn xe lái thử</option> 
+                <option value="Hyundai Accent">Hyundai Accent</option>
+                <option value="Hyundai Santa Fe">Hyundai Santa Fe</option>
+                <option value="Hyundai Stargazer">Hyundai Stargazer</option>
                     </select>                            
                 </div>
                 <div class="form-group">
