@@ -46,7 +46,7 @@ Route::post('/guibaogia', [IndexController::class, 'guiBaoGia'])->name('post.dat
 Route::post('/dangkylaithu', [IndexController::class, 'dangKyLaiThu'])->name('post.data.dangkylaithu');
 Route::post('/gopy', [IndexController::class, 'gopY'])->name('post.data.gopy');
 Route::post('/dathen', [IndexController::class, 'datHen'])->name('post.data.dathen');
-
+Route::get('/dathendichvu', [IndexController::class, 'datHenDichVu'])->name('post.data.dathendichvu');
 
 Route::get('/admin', function() {
     if (Auth::check())

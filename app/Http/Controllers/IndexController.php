@@ -224,6 +224,18 @@ class IndexController extends Controller
         ]);
     }
 
+    public function datHenDichVu() {
+        $jsonString = file_get_contents('cauhinh/footer.json');
+        $data = json_decode($jsonString, true);   
+        $xe = ViTriXe::select("*")->orderBy('id', 'desc')->get();
+        $menu = Menu::all();
+        return view('client.dathendichvu', [
+            'data' => $data,
+            'xe' => $xe, 
+            'menu' => $menu
+        ]);
+    }
+
     public function getTinChiaSe() {
         $jsonString = file_get_contents('cauhinh/footer.json');
         $data = json_decode($jsonString, true);   
