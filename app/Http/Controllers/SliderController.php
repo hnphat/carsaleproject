@@ -54,7 +54,7 @@ class SliderController extends Controller
                     'message' => 'Vui lòng nhập địa chỉ web!'
                 ]);
             }
-            $data->baiViet = null;
+            $data->baiViet = 0;
             $data->link = $link;
         } else {
             $data->baiViet = $request->tinTuc;
@@ -208,7 +208,7 @@ class SliderController extends Controller
                     'message' => 'Vui lòng nhập địa chỉ web!'
                 ]);
             }
-            $data->baiViet = null;
+            $data->baiViet = 0;
             $data->link = $elink;
         } else {
             $data->baiViet = $request->etinTuc;
